@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import MaintenanceBanner from '../../components/MaintenanceBanner';
+
 
 function escapeHtml(text) {
   if (!text) return '';
@@ -1575,9 +1575,6 @@ export default function AdminDashboard({ adminToken, login, logout, showToast, i
   if (!isLoggedIn) {
     return (
       <section className="tab-content active">
-        <div style={{ maxWidth: '440px', margin: '0 auto 1.25rem' }}>
-          <MaintenanceBanner shopSettings={shopSettings} />
-        </div>
         <LoginCard onLogin={login} />
       </section>
     );
@@ -1594,7 +1591,7 @@ export default function AdminDashboard({ adminToken, login, logout, showToast, i
   return (
     <section className="tab-content active">
       <div className="admin-panel">
-        <MaintenanceBanner shopSettings={shopSettings} onGoToSettings={() => setActiveSubTab('shop-settings')} />
+
         <div className="admin-header-bar">
           <div>
             <h2><i className="fa-solid fa-gauge-high"></i> Cafe Admin Dashboard</h2>

@@ -99,6 +99,8 @@ const staticOptions = {
       res.setHeader('Expires', '0');
     } else if (filePath.includes(path.sep + 'assets' + path.sep) || filePath.includes('/assets/')) {
       res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    } else if (/\.(png|jpe?g|webp|gif|svg|ico|woff2?|ttf)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=604800');
     }
   }
 };

@@ -31,8 +31,12 @@ export function useSettings() {
   useEffect(() => {
     fetchSettings();
 
-    // Auto-sync polling every 5 seconds for real-time updates
-    const interval = setInterval(fetchSettings, 5000);
+    // Auto-sync polling every 60s (only when tab is visible) to save server bandwidth
+    const interval = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        fetchSettings();
+      }
+    }, 60000);
 
     // Instant event-driven sync
     const handleCustomEvent = () => fetchSettings();

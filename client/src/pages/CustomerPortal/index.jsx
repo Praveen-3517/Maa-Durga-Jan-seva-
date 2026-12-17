@@ -2667,11 +2667,12 @@ export default function CustomerPortal({
 
     fetchDynamicServices();
 
-    // FUTURE-PROOF: Reduced from 5s to 30s — same fix as BotSimulator
-    const interval = setInterval(
-      fetchDynamicServices,
-      30000
-    );
+    // Poll every 2 minutes only when tab is visible to minimize bandwidth usage
+    const interval = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        fetchDynamicServices();
+      }
+    }, 120000);
 
     const handleServicesUpdated =
       () => fetchDynamicServices();

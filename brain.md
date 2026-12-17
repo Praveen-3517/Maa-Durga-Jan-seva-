@@ -320,6 +320,17 @@ npm run build             # from f:\chat bot\
 
 ## 📜 Changelog
 
+- **2026-12-17 (v4.6.1 — Bandwidth & Caching Optimization to Prevent Render 5 GB Quota Exhaustion)**:
+  - **Root Cause**: Render Hobby workspace hit its 5 GB/month outbound bandwidth limit due to uncached large PNGs (`prave.png` 1.3 MB, `csc_certificate.png` 1.0 MB) and aggressive 5-second background polling in `useSettings.js`.
+  - **Static Asset Caching ([server.js](file:///f:/chat%20bot/server.js))**: Added `Cache-Control: public, max-age=604800` (7 days) for images, icons, and fonts (`.png`, `.jpg`, `.jpeg`, `.webp`, `.gif`, `.svg`, `.ico`, `.woff`, `.woff2`, `.ttf`) in `staticOptions`.
+  - **Polling Reduction**:
+    - [useSettings.js](file:///f:/chat%20bot/client/src/hooks/useSettings.js): Reduced `/api/settings` polling from `5s` to `60s` and gated it on `document.visibilityState === 'visible'`.
+    - [CustomerPortal/index.jsx](file:///f:/chat%20bot/client/src/pages/CustomerPortal/index.jsx) & [BotSimulator/index.jsx](file:///f:/chat%20bot/client/src/pages/BotSimulator/index.jsx): Reduced `/api/services` polling from `30s` to `120s` and gated on `document.visibilityState === 'visible'`.
+  - **Image Compression (`sharp`)**:
+    - `client/public/prave.png`: `1328 KB` → `38 KB` (resized to 256px max width + PNG palette compression).
+    - `client/public/csc_certificate.png`: `1017 KB` → `316 KB` (resized to 1400px max width + PNG palette compression).
+  - **Production Build Verified**: `npm run build` ✅ (28 modules transformed, 0 errors, built in 1.42s) & `node --check server.js` ✅.
+
 - **2026-10-01 (v4.6.0 — Admin-Exclusive Infrastructure & Maintenance Notice with Smart Switch Controls)**:
   - **Admin-Exclusive Scope**: Maintenance notice alert banner is strictly rendered inside Admin Dashboard (`#admin`) and completely hidden from public users on Customer Portal (`#portal`) and Simulator (`#simulator`).
   - **Zero Interruption to Customer Operations**: Normal users experience a pristine, uninterrupted portal; all forms, camera uploads, WhatsApp bot, status notifications, UPI payments, and PDF receipts function with 100% full capacity.

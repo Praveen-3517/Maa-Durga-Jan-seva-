@@ -71,8 +71,12 @@ export default function BotSimulator({ shopSettings, onGoToAdmin }) {
   useEffect(() => {
     fetchBotServices();
 
-    // BUG-013 FIX: Reduced polling from 5s to 30s to avoid excessive DB reads when tab is open
-    const interval = setInterval(fetchBotServices, 30000);
+    // Poll every 2 minutes only when tab is visible to minimize bandwidth usage
+    const interval = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        fetchBotServices();
+      }
+    }, 120000);
     const handleServicesUpdated = () => fetchBotServices();
     window.addEventListener('services_updated', handleServicesUpdated);
 
